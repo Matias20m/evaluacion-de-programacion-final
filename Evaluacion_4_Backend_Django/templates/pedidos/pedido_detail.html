@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Pedido | Sistema CRUD{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-dark d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>Detalle de Pedido #{{ pedido.id }}</h5>
+                <span class="badge bg-dark text-white">{{ pedido.get_estado_display }}</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">ID Pedido:</dt>
+                    <dd class="col-sm-9">#{{ pedido.id }}</dd>
+
+                    <dt class="col-sm-3">Cliente:</dt>
+                    <dd class="col-sm-9 fw-semibold">{{ pedido.cliente.nombre }} ({{ pedido.cliente.email }})</dd>
+
+                    <dt class="col-sm-3">Fecha Creación:</dt>
+                    <dd class="col-sm-9">{{ pedido.fecha_creacion|date:"d/m/Y H:i" }}</dd>
+
+                    <dt class="col-sm-3">Estado:</dt>
+                    <dd class="col-sm-9">{{ pedido.get_estado_display }}</dd>
+
+                    <dt class="col-sm-3">Total:</dt>
+                    <dd class="col-sm-9 text-success fw-bold fs-5">${{ pedido.total }}</dd>
+                </dl>
+
+                <hr>
+                <h6 class="fw-bold">Productos incluidos en este pedido:</h6>
+                <ul class="list-group list-group-flush">
+                    {% for prod in pedido.productos.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span>{{ prod.nombre }} <small class="text-muted">({{ prod.categoria.nombre }})</small></span>
+                        <span class="badge bg-secondary">${{ prod.precio }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted px-0">Sin productos asociados.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a href="{% url 'pedido-list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al Listado
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'pedido-update' pedido.pk %}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="{% url 'pedido-delete' pedido.pk %}" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

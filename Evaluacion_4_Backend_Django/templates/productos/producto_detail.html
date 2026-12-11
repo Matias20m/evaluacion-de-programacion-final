@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Producto | Sistema CRUD{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-box-seam me-2"></i>Detalle de Producto #{{ producto.id }}</h5>
+                <span class="badge bg-light text-dark">{{ producto.categoria.nombre }}</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">ID:</dt>
+                    <dd class="col-sm-9">{{ producto.id }}</dd>
+
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9 fw-semibold">{{ producto.nombre }}</dd>
+
+                    <dt class="col-sm-3">Categoría:</dt>
+                    <dd class="col-sm-9">{{ producto.categoria.nombre }}</dd>
+
+                    <dt class="col-sm-3">Precio:</dt>
+                    <dd class="col-sm-9 text-success fw-bold">${{ producto.precio }}</dd>
+
+                    <dt class="col-sm-3">Stock:</dt>
+                    <dd class="col-sm-9">{{ producto.stock }} unidades</dd>
+
+                    <dt class="col-sm-3">Descripción:</dt>
+                    <dd class="col-sm-9">{{ producto.descripcion|default:"Sin descripción registrada." }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a href="{% url 'producto-list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al Listado
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'producto-update' producto.pk %}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="{% url 'producto-delete' producto.pk %}" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

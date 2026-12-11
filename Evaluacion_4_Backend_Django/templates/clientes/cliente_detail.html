@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Cliente | Sistema CRUD{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-person-badge me-2"></i>Detalle de Cliente #{{ cliente.id }}</h5>
+                <span class="badge bg-dark text-white">{{ cliente.pedidos.count }} pedido(s)</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">ID:</dt>
+                    <dd class="col-sm-9">{{ cliente.id }}</dd>
+
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9 fw-semibold">{{ cliente.nombre }}</dd>
+
+                    <dt class="col-sm-3">Email:</dt>
+                    <dd class="col-sm-9">{{ cliente.email }}</dd>
+
+                    <dt class="col-sm-3">Teléfono:</dt>
+                    <dd class="col-sm-9">{{ cliente.telefono|default:"No especificado" }}</dd>
+                </dl>
+
+                {% if cliente.pedidos.all %}
+                <hr>
+                <h6 class="fw-bold">Pedidos realizados:</h6>
+                <ul class="list-group list-group-flush">
+                    {% for ped in cliente.pedidos.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <a href="{% url 'pedido-detail' ped.pk %}">Pedido #{{ ped.id }} ({{ ped.fecha_creacion|date:"d/m/Y H:i" }})</a>
+                        <span class="badge bg-info text-dark">${{ ped.total }} - {{ ped.get_estado_display }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a href="{% url 'cliente-list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al Listado
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'cliente-update' cliente.pk %}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="{% url 'cliente-delete' cliente.pk %}" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Detalle Categoría | Sistema CRUD{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-tag me-2"></i>Detalle de Categoría #{{ categoria.id }}</h5>
+                <span class="badge bg-light text-dark">{{ categoria.productos.count }} producto(s)</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">ID:</dt>
+                    <dd class="col-sm-9">{{ categoria.id }}</dd>
+
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9 fw-semibold">{{ categoria.nombre }}</dd>
+
+                    <dt class="col-sm-3">Descripción:</dt>
+                    <dd class="col-sm-9">{{ categoria.descripcion|default:"Sin descripción registrada." }}</dd>
+                </dl>
+
+                {% if categoria.productos.all %}
+                <hr>
+                <h6 class="fw-bold">Productos asociados:</h6>
+                <ul class="list-group list-group-flush">
+                    {% for prod in categoria.productos.all %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <a href="{% url 'producto-detail' prod.pk %}">{{ prod.nombre }}</a>
+                        <span class="badge bg-secondary">${{ prod.precio }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a href="{% url 'categoria-list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al Listado
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'categoria-update' categoria.pk %}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="{% url 'categoria-delete' categoria.pk %}" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

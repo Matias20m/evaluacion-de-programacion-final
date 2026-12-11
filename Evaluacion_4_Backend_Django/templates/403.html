@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}403 Acceso Denegado | Sistema CRUD Django{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-7">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white d-flex align-items-center">
+                <i class="bi bi-slash-circle-fill fs-4 me-2"></i>
+                <h5 class="mb-0 fw-bold">Error 403 &mdash; Acceso Denegado por Permisos Insuficientes</h5>
+            </div>
+            <div class="card-body p-4 text-center">
+                <h1 class="display-3 fw-bold text-danger mb-2">403</h1>
+                <p class="fs-5 text-dark mb-3">
+                    El usuario <strong>{{ request.user.username }}</strong> no posee los permisos necesarios para ejecutar esta operación.
+                </p>
+                <div class="alert alert-light border text-start small mb-4">
+                    <div><strong>Usuario autenticado:</strong> {{ request.user.username }}</div>
+                    <div>
+                        <strong>Grupos asignados:</strong>
+                        {% for grp in request.user.groups.all %}
+                            <span class="badge bg-secondary">{{ grp.name }}</span>
+                        {% empty %}
+                            <span class="text-muted">Ninguno</span>
+                        {% endfor %}
+                    </div>
+                    <div><strong>Ruta solicitada:</strong> <code>{{ request.path }}</code></div>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Volver atrás
+                    </a>
+                    <a href="{% url 'home' %}" class="btn btn-primary">
+                        <i class="bi bi-house-door me-1"></i>Ir al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
